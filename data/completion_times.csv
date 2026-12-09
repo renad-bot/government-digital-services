@@ -1,0 +1,51 @@
+transaction_id,service,completion_minutes
+1,ID Renewal,2
+2,ID Renewal,2
+3,ID Renewal,3
+4,ID Renewal,3
+5,ID Renewal,3
+6,ID Renewal,4
+7,ID Renewal,4
+8,ID Renewal,4
+9,ID Renewal,5
+10,ID Renewal,5
+11,Medical Appointment Booking,2
+12,Medical Appointment Booking,2
+13,Medical Appointment Booking,3
+14,Medical Appointment Booking,3
+15,Medical Appointment Booking,3
+16,Medical Appointment Booking,9
+17,Medical Appointment Booking,9
+18,Medical Appointment Booking,10
+19,Medical Appointment Booking,10
+20,Medical Appointment Booking,11
+21,Passport Issuance,4
+22,Passport Issuance,4
+23,Passport Issuance,5
+24,Passport Issuance,5
+25,Passport Issuance,5
+26,Passport Issuance,6
+27,Passport Issuance,6
+28,Passport Issuance,7
+29,Passport Issuance,7
+30,Passport Issuance,8
+31,Application Status Tracking,1
+32,Application Status Tracking,1
+33,Application Status Tracking,2
+34,Application Status Tracking,2
+35,Application Status Tracking,2
+36,Application Status Tracking,3
+37,Application Status Tracking,3
+38,Application Status Tracking,4
+39,Application Status Tracking,4
+40,Application Status Tracking,5
+41,Traffic Fine Payment,1
+42,Traffic Fine Payment,2
+43,Traffic Fine Payment,2
+44,Traffic Fine Payment,2
+45,Traffic Fine Payment,3
+46,Traffic Fine Payment,3
+47,Traffic Fine Payment,3
+48,Traffic Fine Payment,4
+49,Traffic Fine Payment,4
+50,Traffic Fine Payment,5
