@@ -28,7 +28,7 @@ Descriptive statistics, normalized error rates, correlation, completion-time dis
 - Weighted overall satisfaction can decline even when individual service scores improve, due to changing response weights.
 
 ## Dashboard
-The [interactive dashboard](docs/index.html) provides service selection, yearly usage filters, ranking, KPI cards, charts and a service scorecard. The year filter applies to monthly usage only; snapshot metrics have no year labels.
+The [interactive dashboard](https://renad-bot.github.io/government-digital-services/) provides service selection, yearly usage filters, ranking, KPI cards, charts and a service scorecard. The year filter applies to monthly usage only; snapshot metrics have no year labels.
 
 ## Recommendations
 Prioritize Application Status Tracking and investigate Medical Appointment Booking failures and slow transactions. Validate findings with real operational data.
