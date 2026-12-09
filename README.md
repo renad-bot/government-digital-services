@@ -1,5 +1,9 @@
 # Government Digital Services Performance Analysis
 
+[**Live Demo – Interactive Dashboard**](https://renad-bot.github.io/government-digital-services/)
+
+The dashboard includes service filters, yearly usage trends, ranking, completion times and satisfaction comparisons. GitHub Pages deployment must be active for the link to work.
+
 An applied training portfolio exploring service usage, reported errors and satisfaction across five illustrative services.
 
 **Data:** Synthetic one-month dataset, not official government statistics.
