@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Government Digital Services Performance Dashboard</title>
+<meta name="claude:search" content="Interactive analytics dashboard for five government digital services (ID renewal, medical appointments, passports, application tracking, traffic fines). Filter by service and year to see KPIs, error rates, satisfaction, completion times and monthly usage trends. Built on synthetic training data; a data analytics portfolio piece.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{--bg:#eef2f1;--card:#fff;--ink:#14262b;--mute:#566a6f;--line:#d5dedd;--pri:#0b5d55;--warn:#b45309;--warnbg:#fdf0dc;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1819;--card:#16262a;--ink:#e6efee;--mute:#9bb0b3;--line:#294045;--pri:#4fc3b4;--warn:#f2b45a;--warnbg:#3a2c14;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1819;--card:#16262a;--ink:#e6efee;--mute:#9bb0b3;--line:#294045;--pri:#4fc3b4;--warn:#f2b45a;--warnbg:#3a2c14;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 "IBM Plex Sans",system-ui,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 48px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:flex-end;margin-bottom:20px}
+h1{font-size:28px;line-height:1.2;margin:0;font-weight:600;letter-spacing:-.01em}
+.ar{font-family:"IBM Plex Sans Arabic",sans-serif;color:var(--mute);font-size:17px;margin-top:2px}
+.badge{background:var(--warnbg);color:var(--warn);border-radius:6px;padding:6px 10px;font-size:13px;font-weight:500;max-width:340px}
+.filters{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:16px}
+.fg{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.fg>span{font-size:13px;color:var(--mute);margin-right:4px}
+button,select{font:inherit;color:var(--ink);cursor:pointer}
+.chip{border:1.5px solid var(--c,var(--line));background:transparent;border-radius:999px;padding:4px 12px;font-size:13px;display:inline-flex;gap:6px;align-items:center}
+.chip i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.chip[aria-pressed=true]{background:var(--c);color:#fff}.chip[aria-pressed=true] i{background:#fff}
+.seg button{border:1px solid var(--line);background:transparent;padding:4px 12px;font-size:13px}
+.seg button:first-of-type{border-radius:6px 0 0 6px}.seg button:last-of-type{border-radius:0 6px 6px 0}.seg button+button{margin-left:-1px}
+.seg button[aria-pressed=true]{background:var(--pri);color:var(--bg);border-color:var(--pri)}
+select{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:4px 8px;font-size:13px}
+.reset{background:none;border:0;color:var(--pri);text-decoration:underline;font-size:13px;margin-left:auto}
+:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;border-left:4px solid var(--pri)}
+.kpi small{color:var(--mute);font-size:13px}.kpi b{display:block;font-size:30px;font-weight:600;line-height:1.2;font-variant-numeric:tabular-nums}
+.kpi em{font-style:normal;font-size:12.5px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0}
+.c6{grid-column:span 6}.c12{grid-column:span 12}
+.card h2{font-size:16px;margin:0 0 2px;font-weight:600}.card p.s{margin:0 0 10px;font-size:13px;color:var(--mute)}
+.ch{position:relative;height:290px}
+.ins{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:6px}
+.ins div{border-top:3px solid var(--pri);padding-top:8px;font-size:14px}.ins div.w{border-color:var(--warn)}.ins b{display:block;margin-bottom:2px}
+.note{margin-top:20px;font-size:12.5px;color:var(--mute)}
+@media(max-width:820px){.c6{grid-column:span 12}.reset{margin-left:0}h1{font-size:23px}}
+.hint{flex-basis:100%;font-size:12.5px;color:var(--mute);margin:-6px 0 0}
+.ch.empty::after{content:"Select at least one service to see this chart";position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:14px;background:var(--card)}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left}
+th{font-weight:500;color:var(--mute)}th.on{color:var(--pri);font-weight:600}td i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px}
+@media print{.filters{display:none}}
+</style></head>
+<body><div class="wrap">
+<header><div><h1>Government Digital Services Performance</h1></div>
+<div class="badge">Synthetic training data. Not real government figures.</div></header>
+
+<section class="filters" aria-label="Filters">
+<div class="fg" id="svc"><span>Services</span></div>
+<div class="fg seg" id="yr"><span>Usage period</span></div>
+<div class="fg"><span>Rank by</span><select id="metric" aria-label="Ranking metric">
+<option value="rate">Errors per 1,000 users</option><option value="errors">Error count</option><option value="users">Users</option><option value="sat">Satisfaction</option></select></div>
+<button class="reset" id="reset">Reset filters</button>
+<p class="hint">The usage period changes the monthly usage chart, the period KPI and the usage insight. Errors, satisfaction and completion times come from a single-month snapshot with no dates, so they do not change with the period.</p></section>
+
+<section class="kpis" id="kpis" aria-live="polite"></section>
+
+<div class="grid">
+<div class="card c6"><h2 id="t1">Ranking</h2><p class="s">Month snapshot, one bar per service</p><div class="ch"><canvas id="c1"></canvas></div></div>
+<div class="card c6"><h2>Errors vs satisfaction</h2><p class="s">Bubble size shows users. Services with higher error rates tend to score lower.</p><div class="ch"><canvas id="c2"></canvas></div></div>
+<div class="card c12"><h2>Monthly users</h2><p class="s" id="s3"></p><div class="ch"><canvas id="c3"></canvas></div></div>
+<div class="card c6"><h2>Completion time distribution</h2><p class="s">Transactions per minute bucket (10 per service). Medical booking splits into a fast and a slow group.</p><div class="ch"><canvas id="c4"></canvas></div></div>
+<div class="card c6"><h2>Satisfaction 2024 vs 2025</h2><p class="s">Every service improves by 1 point, yet the weighted overall falls because respondents shift to lower-rated services.</p><div class="ch"><canvas id="c5"></canvas></div></div>
+<div class="card c12"><h2>Service scorecard</h2><p class="s" id="s6"></p><div style="overflow-x:auto"><table id="tb"></table></div></div>
+<div class="card c12"><h2>Key insights</h2><div class="ins" id="ins"></div></div>
+</div>
+<p class="note">Source: Synthetic training dataset. Five observations in the snapshot, so correlation is illustrative and does not show causation. Error rate means errors per 1,000 users, not the share of users affected. Monthly service split is simulated from fixed weights.</p>
+</div>
+<script>
+const D={"dates":["2023-01","2023-02","2023-03","2023-04","2023-05","2023-06","2023-07","2023-08","2023-09","2023-10","2023-11","2023-12","2024-01","2024-02","2024-03","2024-04","2024-05","2024-06","2024-07","2024-08","2024-09","2024-10","2024-11","2024-12","2025-01","2025-02","2025-03","2025-04","2025-05","2025-06","2025-07","2025-08","2025-09","2025-10","2025-11","2025-12"],"monthly":{"ID Renewal":[7192,7432,7912,7672,8391,10069,11508,10788,8631,8151,8511,8871,7689,7945,8458,8201,8970,13673,12302,11533,9226,8714,9098,9483,8219,9917,9041,8767,9589,14616,13151,12329,9863,9315,9726,10137],"Medical Appointment Booking":[5246,5421,5771,5596,6121,7345,8394,7869,6295,5946,6208,6470,5608,5795,6169,5982,6543,9973,8973,8412,6730,6356,6636,6917,5995,7234,6595,6395,6994,10661,9592,8993,7194,6795,7094,7394],"Passport Issuance":[3600,3720,3960,3840,4200,5040,5760,5400,4320,4080,4260,4440,3848,3977,4233,4105,4490,7731,6157,5773,4618,4362,4554,4746,4114,5399,4525,4388,4800,8265,6582,6171,4937,4662,4868,5074],"Application Status Tracking":[7615,7869,8377,8123,8885,10662,12185,11423,9138,8631,9012,9392,8141,8412,8955,8684,9498,14477,13025,12211,9769,9226,9633,10040,8703,10501,9573,9283,10153,15476,13924,13054,10443,9863,10298,10733],"Traffic Fine Payment":[6347,6558,6980,6769,7403,8884,10153,9520,7616,7192,7509,7827,6784,7010,7462,7236,7914,12064,10855,10176,8141,7688,8029,8367,7252,8751,7977,7735,8461,12897,11604,10877,8702,8219,8582,8944]},"total":[30000,31000,33000,32000,35000,42000,48000,45000,36000,34000,35500,37000,32070,33139,35277,34208,37415,57918,51312,48105,38484,36346,37950,39553,34283,41802,37711,36568,39997,61915,54853,51424,41139,38854,40568,42282],"base":[30000,31000,33000,32000,35000,42000,48000,45000,36000,34000,35500,37000,32070,33139,35277,34208,37415,44898,51312,48105,38484,36346,37950,39553,34283,35426,37711,36568,39997,47996,54853,51424,41139,38854,40568,42282]};
+const S=[{n:"ID Renewal",u:8500,e:25,s:95,c:"#0072B2",t:[2,2,3,3,3,4,4,4,5,5],s24:95,r24:350,r25:100},
+{n:"Medical Appointment Booking",u:6200,e:60,s:82,c:"#D55E00",t:[2,2,3,3,3,9,9,10,10,11],s24:82,r24:100,r25:350},
+{n:"Passport Issuance",u:4300,e:15,s:97,c:"#009E73",t:[4,4,5,5,5,6,6,7,7,8],s24:97,r24:350,r25:50},
+{n:"Application Status Tracking",u:9000,e:80,s:78,c:"#CC79A7",t:[1,1,2,2,2,3,3,4,4,5],s24:78,r24:50,r25:400},
+{n:"Traffic Fine Payment",u:7500,e:35,s:90,c:"#7a6a00",t:[1,2,2,2,3,3,3,4,4,5],s24:90,r24:150,r25:100}];
+S.forEach(x=>{x.r=x.e/x.u*1000;x.sat24=x.s24;x.sat25=x.s24+1});
+const st={sel:new Set(S.map(x=>x.n)),yr:"All",m:"rate"};
+const fmt=n=>Math.round(n).toLocaleString("en-US"),f2=n=>n.toFixed(2);
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const $=id=>document.getElementById(id);let ch={};
+const years=["All","2023","2024","2025"];
+S.forEach(x=>{const b=document.createElement("button");b.className="chip";b.style.setProperty("--c",x.c);b.innerHTML="<i></i>"+x.n;b.setAttribute("aria-pressed","true");
+b.onclick=()=>{st.sel.has(x.n)?st.sel.delete(x.n):st.sel.add(x.n);render()};x.b=b;$("svc").append(b)});
+years.forEach(y=>{const b=document.createElement("button");b.textContent=y;b.onclick=()=>{st.yr=y;render()};b.dataset.y=y;$("yr").append(b)});
+$("metric").onchange=e=>{st.m=e.target.value;render()};
+$("reset").onclick=()=>{st.sel=new Set(S.map(x=>x.n));st.yr="All";st.m="rate";$("metric").value="rate";render()};
+function mk(id,cfg){ch[id]&&ch[id].destroy();ch[id]=new Chart($(id),cfg)}
+function render(){
+const K={rate:"r",errors:"e",users:"u",sat:"s"}[st.m];
+const sel=S.filter(x=>st.sel.has(x.n)).sort((a,b)=>b[K]-a[K]);
+S.forEach(x=>x.b.setAttribute("aria-pressed",st.sel.has(x.n)));
+document.querySelectorAll("#yr button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.y===st.yr));
+Chart.defaults.font.family='"IBM Plex Sans",sans-serif';Chart.defaults.color=css("--mute");Chart.defaults.borderColor=css("--line");
+if(!sel.length){Object.values(ch).forEach(c=>c.destroy());ch={};document.querySelectorAll(".ch").forEach(e=>e.classList.add("empty"));
+$("kpis").innerHTML='<div class="kpi"><small>No services selected</small><b>–</b><em>Choose one or more services above</em></div>';
+$("t1").textContent="Ranking";$("s3").textContent="Select a service to see monthly usage.";$("s6").textContent="";$("tb").innerHTML="";
+$("ins").innerHTML='<div class="w"><b>Nothing to show</b>Select at least one service, or use Reset filters.</div>';return}
+document.querySelectorAll(".ch").forEach(e=>e.classList.remove("empty"));
+const U=sel.reduce((a,x)=>a+x.u,0),E=sel.reduce((a,x)=>a+x.e,0),SA=sel.reduce((a,x)=>a+x.s*x.u,0)/U;
+const AU=S.reduce((a,x)=>a+x.u,0),AE=S.reduce((a,x)=>a+x.e,0);
+const med=sel.flatMap(x=>x.t).sort((a,b)=>a-b);const md=(med[(med.length-1>>1)]+med[med.length>>1])/2;
+const idx=D.dates.map((d,i)=>i).filter(i=>st.yr==="All"||D.dates[i].startsWith(st.yr));
+const PU=idx.reduce((a,i)=>a+sel.reduce((s,x)=>s+D.monthly[x.n][i],0),0);
+$("kpis").innerHTML=[["Users in period",fmt(PU),`${idx.length} months, ${st.yr==="All"?"2023 to 2025":st.yr}`],["Users (snapshot month)",fmt(U),`${Math.round(U/AU*100)}% of all services`],["Reported errors",fmt(E),`${Math.round(E/AE*100)}% of all errors`],
+["Errors per 1,000 users",f2(E/U*1000),`All services: ${f2(AE/AU*1000)}`],["Satisfaction",SA.toFixed(1)+"%","Weighted by users"],["Median completion",md+" min",`${med.length} transactions`]]
+.map(k=>`<div class="kpi"><small>${k[0]}</small><b>${k[1]}</b><em>${k[2]}</em></div>`).join("");
+// 1 ranking
+const M={rate:["Errors per 1,000 users","r"],errors:["Error count","e"],users:["Users","u"],sat:["Satisfaction (%)","s"]}[st.m];
+const rk=sel;$("t1").textContent="Services ranked by "+M[0].toLowerCase();
+mk("c1",{type:"bar",data:{labels:rk.map(x=>x.n),datasets:[{data:rk.map(x=>x[M[1]]),backgroundColor:rk.map(x=>x.c),borderRadius:4}]},
+options:{indexAxis:"y",maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>" "+(st.m==="rate"?f2(c.raw):fmt(c.raw))}}},scales:{x:{beginAtZero:true,title:{display:true,text:M[0]}},y:{ticks:{callback:function(v){const l=this.getLabelForValue(v);return l.length>18?l.slice(0,17)+"…":l}}}}}});
+// 2 bubble
+mk("c2",{type:"bubble",data:{datasets:sel.map(x=>({label:x.n,data:[{x:x.r,y:x.s,r:x.u/450,u:x.u}],backgroundColor:x.c+"b3",borderColor:x.c}))},
+options:{maintainAspectRatio:false,plugins:{legend:{position:"bottom",labels:{boxWidth:10,font:{size:11}}},tooltip:{callbacks:{label:c=>` ${f2(c.raw.x)} errors/1,000, ${c.raw.y}% satisfied, ${fmt(c.raw.u)} users`}}},
+scales:{x:{min:0,max:12,title:{display:true,text:"Errors per 1,000 users"}},y:{min:70,max:100,title:{display:true,text:"Satisfaction (%)"}}}}});
+// 3 monthly
+const evs=["2024-06","2025-02","2025-06"].filter(m=>idx.includes(D.dates.indexOf(m)));
+$("s3").textContent=(st.yr==="All"?"2023 to 2025":st.yr)+". "+(evs.length?"Event months in view: "+evs.join(", ")+".":"No event months in this period.");
+mk("c3",{type:"line",data:{labels:idx.map(i=>D.dates[i]),datasets:sel.map((x,j)=>({label:x.n,data:idx.map(i=>D.monthly[x.n][i]),borderColor:x.c,backgroundColor:x.c,pointStyle:["circle","rect","triangle","rectRot","cross"][S.indexOf(x)],pointRadius:3,tension:.25,borderWidth:2}))},
+options:{maintainAspectRatio:false,interaction:{mode:"index",intersect:false},plugins:{legend:{position:"bottom",labels:{boxWidth:10,usePointStyle:true}}},scales:{y:{beginAtZero:true,title:{display:true,text:"Monthly users"},ticks:{callback:v=>fmt(v)}},x:{ticks:{maxTicksLimit:12}}}}});
+// 4 histogram
+const bins=[...Array(11)].map((_,i)=>i+1);
+mk("c4",{type:"bar",data:{labels:bins.map(b=>b+" min"),datasets:sel.map(x=>({label:x.n,data:bins.map(b=>x.t.filter(t=>t===b).length),backgroundColor:x.c}))},
+options:{maintainAspectRatio:false,plugins:{legend:{position:"bottom",labels:{boxWidth:10,font:{size:11}}}},scales:{y:{beginAtZero:true,ticks:{precision:0},title:{display:true,text:"Transactions"}},x:{stacked:true}}}});
+ch.c4.options.scales.y.stacked=true;ch.c4.update();
+// 5 satisfaction
+const w=y=>sel.reduce((a,x)=>a+x["sat"+y.slice(2)]*x["r"+y.slice(2)],0)/sel.reduce((a,x)=>a+x["r"+y.slice(2)],0);
+const lab=[...sel.map(x=>x.n.split(" ").slice(0,2).join(" ")),"Overall (weighted)"];
+mk("c5",{type:"bar",data:{labels:lab,datasets:[{label:"2024",data:[...sel.map(x=>x.sat24),w("2024")],backgroundColor:css("--mute")},{label:"2025",data:[...sel.map(x=>x.sat25),w("2025")],backgroundColor:css("--pri")}]},
+options:{maintainAspectRatio:false,plugins:{legend:{position:"bottom",labels:{boxWidth:10}},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${f2(c.raw)}%`}}},scales:{y:{min:0,max:100,title:{display:true,text:"Satisfaction (%)"}},x:{ticks:{font:{size:10}}}}}});
+// insights
+const top=(k,d=1)=>[...sel].sort((a,b)=>d*(b[k]-a[k]))[0];
+const sum=n=>idx.reduce((a,i)=>a+D.monthly[n][i],0);
+const g=(y)=>sel.reduce((a,x)=>a+D.dates.reduce((s,d,i)=>s+(d.startsWith(y)?D.monthly[x.n][i]:0),0),0);
+const py=st.yr==="All"?"2025":st.yr,gr=py>"2023"?(g(py)/g(String(py-1))-1)*100:null;
+const tm=idx.map(i=>sel.reduce((a,x)=>a+D.monthly[x.n][i],0)),pk=D.dates[idx[tm.indexOf(Math.max(...tm))]];
+const hd=[["Service",null],["Users","u"],["Errors","e"],["Errors per 1,000","r"],["Satisfaction %","s"],["Median min",null]];
+$("tb").innerHTML="<thead><tr>"+hd.map(h=>`<th${h[1]===K?' class="on"':""}>${h[0]}${h[1]===K?" ▼":""}</th>`).join("")+"</tr></thead><tbody>"+sel.map(x=>{const t=[...x.t].sort((a,b)=>a-b);return `<tr><td><i style="background:${x.c}"></i>${x.n}</td><td>${fmt(x.u)}</td><td>${x.e}</td><td>${f2(x.r)}</td><td>${x.s}</td><td>${(t[4]+t[5])/2}</td></tr>`}).join("")+"</tbody>";
+$("s6").textContent="Sorted by "+M[0].toLowerCase()+", highest first.";
+const pri=["Application Status Tracking","Medical Appointment Booking"].filter(n=>st.sel.has(n));
+let cor="";if(sel.length>2){const mx=a=>a.reduce((p,c)=>p+c,0)/a.length,ex=sel.map(x=>x.r),sy=sel.map(x=>x.s),a=mx(ex),b=mx(sy);
+const r=ex.reduce((p,c,i)=>p+(c-a)*(sy[i]-b),0)/Math.sqrt(ex.reduce((p,c)=>p+(c-a)**2,0)*sy.reduce((p,c)=>p+(c-b)**2,0));
+cor=`<div><b>Relationship between errors and satisfaction</b>Correlation of ${f2(r)} across the selected services. With so few points, treat it as a hint, not proof.</div>`}
+const hr=top("r"),hc=top("e"),ls=top("s",-1),hu=top("u");
+$("ins").innerHTML=`<div class="w"><b>${hr.n} has the highest error rate</b>${f2(hr.r)} errors per 1,000 users.${hc.n!==hr.n?` ${hc.n} has the most errors (${hc.e}) but a lower rate.`:""}</div>
+<div class="w"><b>${ls.n} is least satisfying</b>${ls.s}% satisfaction${hu.n===ls.n?", and it is also the busiest service.":"."}</div>${cor}
+<div><b>${gr===null?"Peak month in "+py:"Usage "+(gr>=0?"grew ":"fell ")+Math.abs(gr).toFixed(1)+"% in "+py}</b>${gr===null?"":"Versus "+(py-1)+", selected services. "}Busiest month in view: ${pk}.</div>
+${st.sel.has("Medical Appointment Booking")?`<div><b>Medical booking has two speeds</b>Most bookings take 2 to 3 minutes, a second group takes 9 to 11. The mean (6.2) describes neither group.</div>`:""}
+${pri.length?`<div class="w"><b>Recommendation</b>The analysis prioritises ${pri.join(" and ")} for improvement.</div>`:""}`;
+}
+matchMedia("(prefers-color-scheme:dark)").addEventListener("change",()=>setTimeout(render,50));
+render();
+</script></body></html>
