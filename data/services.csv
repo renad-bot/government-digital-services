@@ -1,0 +1,6 @@
+service,users,errors,satisfaction,errors_per_1000
+ID Renewal,8500,25,95,2.94
+Medical Appointment Booking,6200,60,82,9.68
+Passport Issuance,4300,15,97,3.49
+Application Status Tracking,9000,80,78,8.89
+Traffic Fine Payment,7500,35,90,4.67
