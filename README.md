@@ -37,7 +37,7 @@ Prioritize Application Status Tracking and investigate Medical Appointment Booki
 Python, pandas, Matplotlib, seaborn, Jupyter, HTML, CSS, JavaScript, Chart.js and GitHub Pages.
 
 ## Analysis notebook
-[Initial analysis in Google Colab](https://colab.research.google.com/github/renad-bot/government-digital-services/blob/main/analysis.ipynb). The expanded notebook is included in the separate submission archive.
+[Open analysis in Google Colab](https://colab.research.google.com/github/renad-bot/government-digital-services/blob/main/government_digital_services_analysis.ipynb).
 
 ## Limitations
 User counts may overlap across services. Monthly service splits are simulated. Five snapshot observations are insufficient to establish causation.
