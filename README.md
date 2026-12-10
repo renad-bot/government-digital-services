@@ -33,13 +33,13 @@ The [interactive dashboard](https://renad-bot.github.io/government-digital-servi
 ## Dashboard Preview
 
 ### 1. Dashboard Overview
-![Dashboard overview](01-dashboard-overview.png)
+![Dashboard overview](screenshots/01-dashboard-overview.png)
 
 ### 2. Interactive Filtered View
-![Filtered dashboard view](02-filtered-view.png)
+![Filtered dashboard view](screenshots/02-filtered-view.png)
 
 ### 3. Dark Mode
-![Dark mode dashboard](03-dark-mode.png)
+![Dark mode dashboard](screenshots/03-dark-mode.png)
 
 ## Recommendations
 Prioritize Application Status Tracking and investigate Medical Appointment Booking failures and slow transactions. Validate findings with real operational data.
