@@ -30,6 +30,17 @@ Descriptive statistics, normalized error rates, correlation, completion-time dis
 ## Dashboard
 The [interactive dashboard](https://renad-bot.github.io/government-digital-services/) provides service selection, yearly usage filters, ranking, KPI cards, charts and a service scorecard. The year filter applies to monthly usage only; snapshot metrics have no year labels.
 
+## Dashboard Preview
+
+### 1. Dashboard Overview
+![Dashboard overview](01-dashboard-overview.png)
+
+### 2. Interactive Filtered View
+![Filtered dashboard view](02-filtered-view.png)
+
+### 3. Dark Mode
+![Dark mode dashboard](03-dark-mode.png)
+
 ## Recommendations
 Prioritize Application Status Tracking and investigate Medical Appointment Booking failures and slow transactions. Validate findings with real operational data.
 
