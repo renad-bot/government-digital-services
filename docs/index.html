@@ -68,7 +68,7 @@ th{font-weight:500;color:var(--mute)}th.on{color:var(--pri);font-weight:600}td i
 <div class="card c6"><h2>Errors vs satisfaction</h2><p class="s">Bubble size shows users. Services with higher error rates tend to score lower.</p><div class="ch"><canvas id="c2"></canvas></div></div>
 <div class="card c12"><h2>Monthly users</h2><p class="s" id="s3"></p><div class="ch"><canvas id="c3"></canvas></div></div>
 <div class="card c6"><h2>Completion time distribution</h2><p class="s">Transactions per minute bucket (10 per service). Medical booking splits into a fast and a slow group.</p><div class="ch"><canvas id="c4"></canvas></div></div>
-<div class="card c6"><h2>Satisfaction 2024 vs 2025</h2><p class="s">Every service improves by 1 point, yet the weighted overall falls because respondents shift to lower-rated services.</p><div class="ch"><canvas id="c5"></canvas></div></div>
+<div class="card c6"><h2>Satisfaction 2024 vs 2025</h2><p class="s" id="s5">Response-weighted satisfaction for the selected services.</p><div class="ch"><canvas id="c5"></canvas></div></div>
 <div class="card c12"><h2>Service scorecard</h2><p class="s" id="s6"></p><div style="overflow-x:auto"><table id="tb"></table></div></div>
 <div class="card c12"><h2>Key insights</h2><div class="ins" id="ins"></div></div>
 </div>
@@ -101,7 +101,7 @@ document.querySelectorAll("#yr button").forEach(b=>b.setAttribute("aria-pressed"
 Chart.defaults.font.family='"IBM Plex Sans",sans-serif';Chart.defaults.color=css("--mute");Chart.defaults.borderColor=css("--line");
 if(!sel.length){Object.values(ch).forEach(c=>c.destroy());ch={};document.querySelectorAll(".ch").forEach(e=>e.classList.add("empty"));
 $("kpis").innerHTML='<div class="kpi"><small>No services selected</small><b>–</b><em>Choose one or more services above</em></div>';
-$("t1").textContent="Ranking";$("s3").textContent="Select a service to see monthly usage.";$("s6").textContent="";$("tb").innerHTML="";
+$("t1").textContent="Ranking";$("s3").textContent="Select a service to see monthly usage.";$("s5").textContent="Select a service to compare satisfaction.";$("s6").textContent="";$("tb").innerHTML="";
 $("ins").innerHTML='<div class="w"><b>Nothing to show</b>Select at least one service, or use Reset filters.</div>';return}
 document.querySelectorAll(".ch").forEach(e=>e.classList.remove("empty"));
 const U=sel.reduce((a,x)=>a+x.u,0),E=sel.reduce((a,x)=>a+x.e,0),SA=sel.reduce((a,x)=>a+x.s*x.u,0)/U;
@@ -133,6 +133,11 @@ options:{maintainAspectRatio:false,plugins:{legend:{position:"bottom",labels:{bo
 ch.c4.options.scales.y.stacked=true;ch.c4.update();
 // 5 satisfaction
 const w=y=>sel.reduce((a,x)=>a+x["sat"+y.slice(2)]*x["r"+y.slice(2)],0)/sel.reduce((a,x)=>a+x["r"+y.slice(2)],0);
+const sat24Text=f2(w("2024")),sat25Text=f2(w("2025"));
+const direction=Number(sat25Text)-Number(sat24Text);
+$("s5").textContent=direction===0
+  ? `For the selected services, response-weighted satisfaction stayed at ${sat24Text}% from 2024 to 2025.`
+  : `For the selected services, response-weighted satisfaction ${direction>0?"rose":"fell"} from ${sat24Text}% in 2024 to ${sat25Text}% in 2025.`;
 const lab=[...sel.map(x=>x.n.split(" ").slice(0,2).join(" ")),"Overall (weighted)"];
 mk("c5",{type:"bar",data:{labels:lab,datasets:[{label:"2024",data:[...sel.map(x=>x.sat24),w("2024")],backgroundColor:css("--mute")},{label:"2025",data:[...sel.map(x=>x.sat25),w("2025")],backgroundColor:css("--pri")}]},
 options:{maintainAspectRatio:false,plugins:{legend:{position:"bottom",labels:{boxWidth:10}},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${f2(c.raw)}%`}}},scales:{y:{min:0,max:100,title:{display:true,text:"Satisfaction (%)"}},x:{ticks:{font:{size:10}}}}}});
@@ -153,7 +158,7 @@ const hr=top("r"),hc=top("e"),ls=top("s",-1),hu=top("u");
 $("ins").innerHTML=`<div class="w"><b>${hr.n} has the highest error rate</b>${f2(hr.r)} errors per 1,000 users.${hc.n!==hr.n?` ${hc.n} has the most errors (${hc.e}) but a lower rate.`:""}</div>
 <div class="w"><b>${ls.n} is least satisfying</b>${ls.s}% satisfaction${hu.n===ls.n?", and it is also the busiest service.":"."}</div>${cor}
 <div><b>${gr===null?"Peak month in "+py:"Usage "+(gr>=0?"grew ":"fell ")+Math.abs(gr).toFixed(1)+"% in "+py}</b>${gr===null?"":"Versus "+(py-1)+", selected services. "}Busiest month in view: ${pk}.</div>
-${st.sel.has("Medical Appointment Booking")?`<div><b>Medical booking has two speeds</b>Most bookings take 2 to 3 minutes, a second group takes 9 to 11. The mean (6.2) describes neither group.</div>`:""}
+${st.sel.has("Medical Appointment Booking")?`<div><b>Medical booking has two speeds</b>Five sample bookings took 2–3 minutes, and five took 9–11 minutes. The mean was 6.2 minutes.</div>`:""}
 ${pri.length?`<div class="w"><b>Recommendation</b>The analysis prioritises ${pri.join(" and ")} for improvement.</div>`:""}`;
 }
 matchMedia("(prefers-color-scheme:dark)").addEventListener("change",()=>setTimeout(render,50));
